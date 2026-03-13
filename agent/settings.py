@@ -72,7 +72,7 @@ class Settings(BaseSettings):
     )
 
     embedding_dimension: int = Field(
-        default=1536, description="Embedding vector dimension"
+        default=4096, description="Embedding vector dimension"
     )
 
 

@@ -22,9 +22,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Interactive RAG Agent",
-  description:
-    "Human-in-the-loop RAG agent demonstrating CopilotKit useAgent hook",
+  title: "CD&P Library AI",
+  description: "Human-in-the-loop RAG Agent Demo",
 };
 
 export default function RootLayout({
@@ -36,6 +35,7 @@ export default function RootLayout({
     <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        suppressHydrationWarning
       >
         <CopilotKit
           runtimeUrl="/api/copilotkit"

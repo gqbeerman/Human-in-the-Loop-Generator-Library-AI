@@ -116,10 +116,10 @@ export default function RAGAgentPage() {
       <div className="w-[420px] flex-shrink-0 border-l border-slate-700/50 bg-slate-900/50 backdrop-blur-sm">
         <CopilotChat
           labels={{
-            title: "RAG Assistant",
-            initial: `Welcome! Ask me anything about AI industry news.
+            title: "CD&P Library AI",
+            initial: `Welcome! Ask me anything about Power Generation Equipment.
 
-Try: "What is OpenAI's latest funding?" or "Tell me about NVIDIA's market share"
+Try: "What causes a rough running engine on Cummins Gen?" or "How Do I change the oil in my RV's Onan generator"
 
 I'll search the knowledge base and show sources for your review.`,
           }}

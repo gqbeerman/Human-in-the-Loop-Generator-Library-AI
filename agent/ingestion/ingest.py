@@ -1,4 +1,7 @@
-"""Simple document ingestion script for the RAG agent demo."""
+"""Simple document ingestion script for the RAG agent demo.
+
+Supports: .md (Markdown) and .pdf (PDF) files.
+"""
 
 import asyncio
 import json
@@ -8,6 +11,8 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+import fitz  # PyMuPDF
+
 import asyncpg
 
 # Add parent directory to path for imports
@@ -15,6 +20,34 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from ingestion.chunker import ChunkingConfig, create_chunker
 from settings import load_settings
+
+
+def read_document(file_path: str) -> str:
+    """Read document content from a file.
+
+    Supports .md (plain text) and .pdf (via PyMuPDF) files.
+
+    Args:
+        file_path: Path to the document file.
+
+    Returns:
+        Extracted text content.
+    """
+    ext = Path(file_path).suffix.lower()
+
+    if ext == ".pdf":
+        doc = fitz.open(file_path)
+        pages = []
+        for page_num, page in enumerate(doc, start=1):
+            text = page.get_text("text").strip()
+            if text:
+                pages.append(f"--- Page {page_num} ---\n{text}")
+        doc.close()
+        return "\n\n".join(pages)
+    else:
+        # Default: read as plain text (.md, .txt, etc.)
+        with open(file_path, encoding="utf-8") as f:
+            return f.read()
 
 
 async def generate_embedding(client, text: str, model: str) -> list[float]:
@@ -44,9 +77,8 @@ async def ingest_document(
     Returns:
         Ingestion result dict.
     """
-    # Read document
-    with open(file_path, encoding="utf-8") as f:
-        content = f.read()
+    # Read document (supports .md and .pdf)
+    content = read_document(file_path)
 
     # Extract title from first heading or filename
     title_match = re.search(r"^#\s+(.+)$", content, re.MULTILINE)
@@ -147,10 +179,12 @@ async def main():
         print(f"Error: Documents folder not found: {docs_folder}")
         return
 
-    # Find markdown files
-    files = list(docs_folder.glob("*.md"))
+    # Find supported files (.md and .pdf)
+    files = sorted(
+        list(docs_folder.glob("*.md")) + list(docs_folder.glob("*.pdf"))
+    )
     if not files:
-        print(f"No markdown files found in {docs_folder}")
+        print(f"No supported files (.md, .pdf) found in {docs_folder}")
         return
 
     print(f"Found {len(files)} document(s) to ingest")

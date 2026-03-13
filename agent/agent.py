@@ -424,5 +424,6 @@ async def synthesize_with_sources(
     )
 
 
-# Convert agent to AGUI app
-app = rag_agent.to_ag_ui(deps=StateDeps(RAGState()))
+# Convert agent to AGUI app using AGUIApp (required for pydantic_ai_slim>=1.36.0)
+from pydantic_ai.ui.ag_ui.app import AGUIApp
+app = AGUIApp(rag_agent, deps=StateDeps(RAGState()))

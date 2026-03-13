@@ -2,15 +2,24 @@
 
 :root {
   /* Dark Theme Base Colors */
-  --background: #0f172a;        /* slate-900 */
-  --foreground: #e2e8f0;        /* slate-200 */
-  --card: #1e293b;              /* slate-800 */
-  --card-foreground: #f1f5f9;   /* slate-100 */
-  --muted: #334155;             /* slate-700 */
-  --muted-foreground: #94a3b8;  /* slate-400 */
-  --accent: #3b82f6;            /* blue-500 */
-  --accent-muted: #1e40af;      /* blue-800 */
-  --border: #334155;            /* slate-700 */
+  --background: #0f172a;
+  /* slate-900 */
+  --foreground: #e2e8f0;
+  /* slate-200 */
+  --card: #1e293b;
+  /* slate-800 */
+  --card-foreground: #f1f5f9;
+  /* slate-100 */
+  --muted: #334155;
+  /* slate-700 */
+  --muted-foreground: #94a3b8;
+  /* slate-400 */
+  --accent: #3b82f6;
+  /* blue-500 */
+  --accent-muted: #1e40af;
+  /* blue-800 */
+  --border: #334155;
+  /* slate-700 */
 
   /* CopilotKit Dark Theme Variables */
   --copilot-kit-primary-color: #3b82f6;
@@ -67,4 +76,49 @@ body {
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+/* Restore spacing in CopilotKit messages that Tailwind resets */
+.copilotKitMessage p {
+  margin-bottom: 1rem;
+}
+
+.copilotKitMessage p:last-child {
+  margin-bottom: 0;
+}
+
+.copilotKitMessage h1,
+.copilotKitMessage h2,
+.copilotKitMessage h3,
+.copilotKitMessage h4 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+
+.copilotKitMessage ul,
+.copilotKitMessage ol {
+  margin-top: 0.5rem;
+  margin-bottom: 1rem;
+  padding-left: 1.5rem;
+}
+
+.copilotKitMessage li {
+  margin-bottom: 0.25rem;
+}
+
+.copilotKitMessage pre {
+  margin-top: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+/* Custom Branding for Powered By */
+p.poweredBy {
+  font-size: 0 !important;
+}
+
+p.poweredBy::after {
+  content: "Powered by Hopes and Dreams";
+  font-size: 12px;
+  visibility: visible;
 }

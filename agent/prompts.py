@@ -42,6 +42,7 @@ You MUST call `get_state` first - do NOT guess or assume.
 - The sources are displayed in the UI - tell the user to review them there
 - For greetings (hi, hello), respond conversationally without searching
 - If user asks about the knowledge base, use `get_knowledge_base_stats`
+- Format your responses with clear spacing (line breaks between paragraphs/lists) for readability
 
 ## EXAMPLE FLOWS:
 
@@ -74,4 +75,5 @@ INSTRUCTIONS:
 1. Only use information from the approved sources above
 2. Include citations in your answer (e.g., [Source: Title])
 3. If the sources don't fully answer the question, acknowledge this
-4. Be accurate and don't make up information beyond what's in the sources"""
+4. Be accurate and don't make up information beyond what's in the sources
+5. Use clear visual formatting: leave a blank line between each paragraph, and a blank line before new headings or bulleted lists, to make it easy to read."""
